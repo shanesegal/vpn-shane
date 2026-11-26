@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA VPN - Secure Your Internet</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080e1c;color:white}
+header{height:75px;padding:0 7%;display:flex;align-items:center;
+justify-content:space-between;background:#0d1729;border-bottom:1px solid #1d3454}
+.logo{font-size:27px;font-weight:bold;color:#42a5ff}
+nav a{color:#dceaff;text-decoration:none;margin-left:25px}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:48px;margin-bottom:15px}
+.hero h1 span{color:#42a5ff}
+.hero p{color:#aabbd3;font-size:17px;line-height:1.6}
+.dashboard{max-width:850px;margin:30px auto;padding:25px}
+.panel{background:#101d32;border:1px solid #203b60;border-radius:18px;
+padding:25px;margin-bottom:20px}
+.panel h2{margin-bottom:20px}
+.status{display:flex;align-items:center;justify-content:space-between;
+background:#153368;padding:18px;border-radius:12px;margin-bottom:20px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;
+background:#ff5555;margin-right:8px}
+.dot.on{background:#24d68b}
+select{width:100%;padding:15px;border-radius:9px;background:#091426;
+color:white;border:1px solid #345174;font-size:16px;margin:12px 0 20px}
+button{border:0;border-radius:10px;padding:15px 25px;
+font-size:16px;font-weight:bold;cursor:pointer}
+.connect{background:#1689ed;color:white;width:100%}
+.connect.off{background:#df4357}
+.info{color:#aabbd3;font-size:14px;line-height:1.7}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{background:#101d32;border:1px solid #203b60;
+padding:20px;border-radius:14px;text-align:center}
+footer{text-align:center;padding:30px;color:#7185a3;font-size:13px}
+@media(max-width:650px){
+.hero h1{font-size:34px}
+nav a{margin-left:8px;font-size:12px}
+.features{grid-template-columns:1fr}
+.dashboard{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ NOVA VPN</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#servers">Servers</a>
+<a href="#features">Features</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>Your Internet. <span>Your Freedom.</span></h1>
+<p>Protect your connection. Choose your location.<br>
+Explore the internet with NOVA VPN.</p>
+</section>
+
+<main class="dashboard">
+<section class="panel" id="servers">
+<h2>🌍 VPN Dashboard</h2>
+
+<div class="status">
+<div>
+<div class="info">CONNECTION STATUS</div>
+<strong id="statusText">Disconnected</strong>
+</div>
+<div><span class="dot" id="statusDot"></span>
+<span id="statusLabel">OFFLINE</span></div>
+</div>
+
+<label for="country">Choose your server location</label>
+<select id="country">
+<option value="South Africa">🇿🇦 South Africa</option>
+<option value="United States">🇺🇸 United States</option>
+<option value="United Kingdom">🇬🇧 United Kingdom</option>
+<option value="Germany">🇩🇪 Germany</option>
+<option value="France">🇫🇷 France</option>
+<option value="Netherlands">🇳🇱 Netherlands</option>
+<option value="Japan">🇯🇵 Japan</option>
+<option value="Canada">🇨🇦 Canada</option>
+<option value="Australia">🇦🇺 Australia</option>
+<option value="Singapore">🇸🇬 Singapore</option>
+</select>
+
+<button class="connect" id="connectButton" onclick="toggleVPN()">
+CONNECT
+</button>
+
+<p class="info" id="message" style="margin-top:18px">
+Demo mode: connect a real WireGuard server to enable VPN protection.
+</p>
+</section>
+
+<section class="panel" id="features">
+<h2>Why NOVA VPN?</h2>
+<div class="features">
+<div class="feature">
+<h3>🔒 Security</h3>
+<p class="info">Designed around secure VPN connections.</p>
+</div>
+<div class="feature">
+<h3>🌍 Locations</h3>
+<p class="info">Choose from international regions.</p>
+</div>
+<div class="feature">
+<h3>⚡ Simple</h3>
+<p class="info">A clean and easy dashboard.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+© 2026 NOVA VPN. All rights reserved.
+</footer>
+
+<script>
+let connected = false;
+
+function toggleVPN(){
+  connected = !connected;
+
+  const button = document.getElementById("connectButton");
+  const dot = document.getElementById("statusDot");
+  const country = document.getElementById("country").value;
+
+  if(connected){
+    button.textContent = "DISCONNECT";
+    button.classList.add("off");
+    dot.classList.add("on");
+    document.getElementById("statusText").textContent =
+      "Demo connected - " + country;
+    document.getElementById("statusLabel").textContent = "DEMO";
+    document.getElementById("message").textContent =
+      "Demo only. Your internet traffic is not yet passing through a VPN server.";
+  }else{
+    button.textContent = "CONNECT";
+    button.classList.remove("off");
+    dot.classList.remove("on");
+    document.getElementById("statusText").textContent = "Disconnected";
+    document.getElementById("statusLabel").textContent = "OFFLINE";
+    document.getElementById("message").textContent =
+      "Demo mode: connect a real WireGuard server to enable VPN protection.";
+  }
+}
+</script>
+
+</body>
+</html>
